@@ -1,0 +1,39 @@
+{
+  "name": "mms",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node ./bin/www",
+    "dev": "concurrently \"nodemon ./bin/www\" \"npx tailwindcss -i ./public/stylesheets/input.css -o ./public/stylesheets/output.css --watch\""
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-mongo": "^5.1.0",
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "dotenv": "^17.2.3",
+    "ejs": "~2.6.1",
+    "exceljs": "^4.4.0",
+    "express": "~4.16.1",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "html5-qrcode": "^2.3.8",
+    "http-errors": "~1.6.3",
+    "moment": "^2.30.1",
+    "mongoose": "^8.18.3",
+    "morgan": "~1.9.1",
+    "multer": "^2.0.2",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.6",
+    "pdfkit": "^0.17.2",
+    "qrcode": "^1.5.4",
+    "twilio": "^5.10.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.4"
+  }
+}

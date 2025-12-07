@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Student</title>
+  <link rel="stylesheet" href="/stylesheets/output.css">
+  <link rel="shortcut icon" href="/images/Favicon.png" type="image/x-icon">
+  
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 border-2">
+    
+    <!-- Logo -->
+    <div class="flex justify-center mb-4">
+      <img src="/images/vtu logo.png" alt="VTU Logo" class="w-24">
+    </div>
+
+    <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">
+      Add Student
+    </h1>
+
+    <!-- Error / Success Messages -->
+    <% if (error) { %>
+      <div class="bg-red-100 text-red-700 p-2 mb-4 rounded text-center"><%= error %></div>
+    <% } %>
+    <% if (success) { %>
+      <div class="bg-green-100 text-green-700 p-2 mb-4 rounded text-center"><%= success %></div>
+    <% } %>
+
+    <!-- Add Student Form -->
+    <form action="/admin/add-student" method="POST" class="space-y-5">
+
+      <!-- USN -->
+      <div>
+        <label for="usn" class="block text-gray-700 font-medium mb-1">USN</label>
+        <input
+          id="usn"
+          name="usn"
+          type="text"
+          required
+          placeholder="Enter USN"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none"
+        />
+      </div>
+
+      <!-- Name -->
+      <div>
+        <label for="name" class="block text-gray-700 font-medium mb-1">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          placeholder="Enter Name"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none"
+        />
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-gray-700 font-medium mb-1">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          placeholder="Enter Email"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none"
+        />
+      </div>
+
+      <!-- Phone -->
+      <!-- <div>
+        <label for="phone" class="block text-gray-700 font-medium mb-1">Phone</label>
+        <input
+          id="phone"
+          name="phone"
+          type="text"
+          placeholder="Enter Phone Number"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none"
+        />
+      </div> -->
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-gray-700 font-medium mb-1">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          placeholder="Enter Password"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none"
+        />
+      </div>
+
+      <!-- Submit -->
+      <div class="flex justify-center pt-3">
+        <button
+          type="submit"
+          class="w-52 text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg transition duration-200"
+        >
+          Add Student
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+  
+</body>
+</html>

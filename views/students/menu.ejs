@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mess Menu</title>
+  <link rel="stylesheet" href="/stylesheets/output.css">
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="h-20 bg-green-700 text-white p-4 flex justify-between items-center shadow">
+    <div class="flex items-center gap-3">
+      <img src="/images/vtu logo.png" class="w-16" alt="VTU Logo">
+      <h1 class="text-2xl font-bold">Mess Management System</h1>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <span class="text-lg font-semibold">Hello, <%= studentName %></span>
+      <a href="/students/logout" 
+         class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded transition">
+        Logout
+      </a>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="p-6 text-center">
+    <h2 class="text-3xl font-bold text-gray-800">Mess Menu</h2>
+    <p class="text-gray-600">View your daily & weekly mess schedule.</p>
+  </header>
+
+  <!-- Menu Image -->
+  <main class="p-6 flex justify-center">
+    <div class="bg-white shadow-xl rounded-2xl p-6 border max-w-3xl w-full">
+
+      <h3 class="text-2xl font-semibold mb-4 text-center text-green-700">
+        Weekly Menu
+      </h3>
+
+      <!-- Image Container -->
+      <div class="overflow-hidden rounded-xl shadow-md">
+        <img 
+          src="/images/mess menu.jpeg" 
+          alt="Mess Menu Image"
+          class="w-full h-auto transition-transform duration-300 hover:scale-[1.02]"
+        />
+      </div>
+
+      <!-- View Full Image -->
+      <div class="text-center mt-5">
+        <a 
+          href="<%= menuOriginalLink %>" 
+          target="_blank"
+          class="text-green-700 font-medium underline hover:text-green-900"
+        >
+          View Full-Quality Menu Image
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t p-4 text-center mt-auto text-gray-600">
+    © 2025 Mess Management System • Made by Spartans
+  </footer>
+
+</body>
+</html>

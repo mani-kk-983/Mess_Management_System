@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Attendance</title>
+  <link rel="stylesheet" href="/stylesheets/output.css" />
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="h-20 bg-green-700 text-white p-4 flex justify-between items-center shadow">
+    <div class="flex items-center gap-3">
+      <img src="/images/vtu logo.png" class="w-16">
+      <h1 class="text-2xl font-bold">Mess Management System</h1>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <span class="text-lg font-semibold">Hello, <%= studentName %></span>
+      <a href="/students/logout" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">Logout</a>
+    </div>
+  </nav>
+
+  <header class="p-6">
+    <h2 class="text-3xl font-bold">Attendance</h2>
+    <p class="text-gray-600">Track your meals attended in the mess.</p>
+  </header>
+
+  <!-- Summary Cards -->
+  <section class="grid grid-cols-1 md:grid-cols-4 gap-6 p-6">
+
+    <div class="bg-white p-6 rounded-xl shadow border">
+      <h3 class="font-semibold text-gray-600 mb-2">Breakfast</h3>
+      <p class="text-3xl font-bold text-green-700"><%= totalBreakfast %></p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow border">
+      <h3 class="font-semibold text-gray-600 mb-2">Lunch</h3>
+      <p class="text-3xl font-bold text-green-700"><%= totalLunch %></p>
+    </div>
+
+    <!-- Snacks Card -->
+<div class="bg-white shadow rounded-xl p-5 border-l-4">
+  <h3 class="text-lg font-semibold text-gray-800">Snacks</h3>
+  <p class="text-2xl font-bold text-green-600"><%= totalSnacks %></p>
+</div>
+
+    <div class="bg-white p-6 rounded-xl shadow border">
+      <h3 class="font-semibold text-gray-600 mb-2">Dinner</h3>
+      <p class="text-3xl font-bold text-green-700"><%= totalDinner %></p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow border">
+      <h3 class="font-semibold text-gray-600 mb-2">This Month</h3>
+      <p class="text-3xl font-bold text-green-700"><%= monthlyAttendanceCount %></p>
+    </div>
+
+  </section>
+
+  <!-- Attendance Log -->
+  <main class="p-6 max-w-3xl mx-auto bg-white shadow rounded-2xl border">
+
+    <h3 class="text-2xl font-bold mb-4">Attendance Log</h3>
+
+    <% if (attendance.length === 0) { %>
+      <p class="text-gray-500 text-center py-6">No attendance records found.</p>
+    <% } else { %>
+
+      <div class="space-y-4">
+
+        <% attendance.forEach(a => { %>
+          <div class="p-4 rounded-xl border flex justify-between items-center
+                      <%= a.mealType === 'breakfast' ? 'bg-blue-50 border-blue-200' 
+                        : a.mealType === 'lunch' ? 'bg-yellow-50 border-yellow-200' 
+                        : 'bg-purple-50 border-purple-200' %>">
+
+            <div>
+              <p class="font-semibold capitalize"><%= a.mealType %></p>
+              <p class="text-sm text-gray-600">
+                <%= new Date(a.date).toLocaleString() %>
+              </p>
+            </div>
+
+          </div>
+        <% }) %>
+
+      </div>
+
+    <% } %>
+
+  </main>
+
+  <footer class="bg-white border-t p-4 text-center mt-auto">
+    © 2025 Mess Management System | Made by Spartans
+  </footer>
+
+</body>
+</html>

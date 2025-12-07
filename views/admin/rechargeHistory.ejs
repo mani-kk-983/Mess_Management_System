@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recharge History | MMS</title>
+  <link rel="stylesheet" href="/stylesheets/output.css">
+</head>
+
+<body class="bg-gray-100 p-8">
+
+  <h1 class="text-3xl font-bold mb-6">💳 Recharge History</h1>
+
+  <div class="bg-white shadow-lg rounded-xl border overflow-hidden">
+    <table class="min-w-full table-auto">
+
+      <thead class="bg-green-600 text-white">
+        <tr>
+          <th class="px-6 py-3 text-left">USN</th>
+          <th class="px-6 py-3 text-left">Name</th>
+          <th class="px-6 py-3 text-left">Amount</th>
+          <th class="px-6 py-3 text-left">Time</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <% if (history.length === 0) { %>
+          <tr>
+            <td colspan="4" class="text-center py-6 text-gray-500">
+              No recharge entries found.
+            </td>
+          </tr>
+        <% } %>
+
+        <% history.forEach(h => { %>
+          <tr class="border-b hover:bg-gray-50 transition">
+
+            <td class="px-6 py-4 font-semibold"><%= h.usn %></td>
+
+            <td class="px-6 py-4"><%= h.name %></td>
+
+            <td class="px-6 py-4 text-green-700 font-bold">₹<%= h.amount %></td>
+
+            <td class="px-6 py-4 text-gray-700">
+              <%= new Date(h.time).toLocaleString("en-IN") %>
+            </td>
+
+          </tr>
+        <% }) %>
+
+      </tbody>
+
+    </table>
+  </div>
+
+</body>
+</html>

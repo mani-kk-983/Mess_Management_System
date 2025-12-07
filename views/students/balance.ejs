@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Wallet Balance</title>
+  <link rel="stylesheet" href="/stylesheets/output.css">
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="h-20 bg-green-700 text-white p-4 flex justify-between items-center shadow">
+    <div class="flex items-center gap-3">
+      <img src="/images/vtu logo.png" class="w-16">
+      <h1 class="text-2xl font-bold">Mess Management System</h1>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <span class="text-lg font-semibold">Hello, <%= studentName %></span>
+      <a href="/students/logout" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">
+        Logout
+      </a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="p-6">
+    <h2 class="text-3xl font-bold">Wallet & Transactions</h2>
+    <p class="text-gray-600">View your current wallet balance and top-up history.</p>
+  </header>
+
+  <!-- Balance Card -->
+  <main class="p-6">
+
+    <div class="bg-white p-6 rounded-2xl shadow-lg border max-w-xl mx-auto mb-10">
+      <h3 class="text-xl font-semibold text-gray-700 mb-1">Current Balance</h3>
+
+      <p class="text-4xl font-bold text-green-700">
+        ₹ <%= balance %>
+      </p>
+
+      <p class="text-gray-500 mt-2">This balance is auto-updated based on your meal usage.</p>
+    </div>
+
+    <!-- Transactions List -->
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow border p-6">
+      <h3 class="text-2xl font-bold text-gray-800 mb-4">Transaction History</h3>
+
+      <% if (transactions.length === 0) { %>
+        <p class="text-gray-500 text-center py-6">No transactions yet.</p>
+      <% } else { %>
+
+        <div class="space-y-4">
+          <% transactions.forEach(tx => { %>
+            <div class="p-4 rounded-xl border flex justify-between items-center
+                        <%= tx.type === 'credit' ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200' %>">
+
+              <div>
+                <p class="font-semibold">
+                  <%= tx.description || (tx.type === 'credit' ? 'Top-up Added' : 'Amount Deducted') %>
+                </p>
+                <p class="text-sm text-gray-600">
+                  <%= new Date(tx.date).toLocaleString() %>
+                </p>
+              </div>
+
+              <p class="text-xl font-bold
+                        <%= tx.type === 'credit' ? 'text-green-700' : 'text-red-700' %>">
+                <%= tx.type === 'credit' ? '+' : '-' %> ₹<%= tx.amount %>
+              </p>
+
+            </div>
+          <% }) %>
+        </div>
+
+      <% } %>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t p-4 text-center mt-auto">
+    © 2025 Mess Management System | Made by Spartans
+  </footer>
+
+</body>
+</html>

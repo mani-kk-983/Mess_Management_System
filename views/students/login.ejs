@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login</title>
+
+  <link rel="stylesheet" href="/stylesheets/output.css">
+  <link rel="shortcut icon" href="/images/Favicon.png" type="image/x-icon">
+</head>
+
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 border-2">
+
+    <!-- Logo -->
+    <div class="flex justify-center mb-4">
+      <img src="/images/vtu logo.png" alt="VTU Logo" class="w-24" />
+    </div>
+
+    <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">
+      Student Login
+    </h1>
+
+    <!-- Error / Success Messages -->
+    <% if (error) { %>
+      <div class="bg-red-100 text-red-700 p-2 mb-4 rounded text-center">
+        <%= error %>
+      </div>
+    <% } %>
+
+    <% if (success) { %>
+      <div class="bg-green-100 text-green-700 p-2 mb-4 rounded text-center">
+        <%= success %>
+      </div>
+    <% } %>
+
+    <!-- Login Form -->
+    <form method="POST" action="/students/login" class="space-y-5">
+
+      <!-- USN -->
+      <div>
+        <label for="usn" class="block text-gray-700 font-medium mb-1">
+          USN
+        </label>
+        <input
+          id="usn"
+          name="usn"
+          type="text"
+          required
+          class="w-full border border-gray-300 rounded-lg px-3 py-2
+                 focus:ring-2 focus:ring-green-600 focus:outline-none"
+          placeholder="Enter your USN"
+        />
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-gray-700 font-medium mb-1">
+          Password
+        </label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          class="w-full border border-gray-300 rounded-lg px-3 py-2
+                 focus:ring-2 focus:ring-green-600 focus:outline-none"
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <!-- Submit Button -->
+      <div class="flex justify-center pt-5">
+        <button
+          type="submit"
+          class="w-52 text-center bg-green-600 hover:bg-green-700 
+                 text-white font-semibold py-2 rounded-lg transition duration-200"
+        >
+          Login
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Register / Help -->
+    <p class="text-sm text-center text-gray-600 mt-6">
+      Don’t have an account?
+      <a href="/students/register" class="text-indigo-600 hover:underline">
+        Contact Admin
+      </a>
+    </p>
+  </div>
+
+</body>
+</html>

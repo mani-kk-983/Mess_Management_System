@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QR Scanner | Staff Panel</title>
+  <link rel="stylesheet" href="/stylesheets/output.css" />
+
+  <style>
+    #scanner-box {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    #toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      min-width: 260px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 500;
+      display: none;
+      animation: fadeInOut 4s ease forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <nav class="h-20 bg-green-700 text-white flex justify-between items-center px-6 shadow-lg">
+    <div class="flex items-center gap-3">
+      <img src="/images/vtu logo.png" class="w-14">
+      <h1 class="text-2xl font-bold">Staff | QR Scanner</h1>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <span class="font-semibold"><%= staffName %></span>
+      <a href="/staff/logout" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded text-white">Logout</a>
+    </div>
+  </nav>
+
+  <!-- MAIN BODY -->
+  <main class="flex-1 px-6 py-10 max-w-4xl mx-auto">
+
+    <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">
+      Scan Student QR Code
+    </h2>
+
+    <div id="scanner-box"></div>
+
+    <div class="flex justify-center gap-4 mt-6">
+      <button id="startCam"
+        class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg shadow">
+        Start Camera
+      </button>
+
+      <button id="stopCam"
+        class="bg-gray-300 hover:bg-gray-400 px-6 py-3 rounded-lg shadow">
+        Stop
+      </button>
+    </div>
+
+    <div class="mt-8 max-w-lg mx-auto">
+      <label class="block font-semibold mb-1">Meal Type</label>
+      <select id="mealSelect" class="w-full p-3 border rounded-lg">
+        <option value="breakfast">Breakfast</option>
+        <option value="lunch" selected>Lunch</option>
+        <option value="dinner">Dinner</option>
+        <option value="snacks">Snacks</option>
+      </select>
+    </div>
+
+    <div class="mt-8 max-w-lg mx-auto">
+      <label class="block font-semibold mb-1">Manual Input (fallback)</label>
+      <div class="flex gap-2">
+        <input id="manualInput" class="flex-1 p-3 border rounded-lg"
+          placeholder="Enter USN or QR Text">
+        <button id="manualBtn"
+          class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+          Submit
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t p-4 text-center">
+    © 2025 Mess Management System
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- Latest QR Scanner (html5-qrcode v2.3+) -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <script>
+    let scanner;
+    const box = document.getElementById("scanner-box");
+    const startBtn = document.getElementById("startCam");
+    const stopBtn = document.getElementById("stopCam");
+    const mealSelect = document.getElementById("mealSelect");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg, ok = true) {
+      toast.textContent = msg;
+      toast.style.display = "block";
+      toast.style.background = ok ? "#d1fae5" : "#fee2e2";
+      setTimeout(() => toast.style.display = "none", 3500);
+    }
+
+    async function startCamera() {
+      try {
+        scanner = new Html5Qrcode("scanner-box");
+
+        const cameras = await Html5Qrcode.getCameras();
+        if (!cameras.length) throw new Error("No cameras found");
+
+        await scanner.start(
+          cameras[0].id,
+          { fps: 10, qrbox: 250 },
+          onScanSuccess
+        );
+
+        showToast("Camera started", true);
+      } catch (err) {
+        showToast("Camera error: " + err.message, false);
+      }
+    }
+
+    async function stopCamera() {
+      try {
+        if (scanner) await scanner.stop();
+        showToast("Camera stopped", true);
+      } catch (e) {}
+    }
+
+    // When QR is scanned successfully
+    function onScanSuccess(decodedText) {
+      scanner.pause(); // avoid double-scans
+      recordScan(decodedText);
+
+      setTimeout(() => scanner.resume(), 1200);
+    }
+
+    async function recordScan(qrText) {
+      try {
+        const res = await fetch("/staff/scan/record", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            qrText,
+            mealType: mealSelect.value
+          })
+        });
+
+        const j = await res.json();
+
+        if (j.ok) {
+          showToast(
+            `${j.msg} — ₹${j.deductedAmount} deducted (Bal ₹${j.balance})`,
+            true
+          );
+        } else {
+          showToast(j.msg, false);
+        }
+      } catch (err) {
+        showToast("Server error", false);
+      }
+    }
+
+    // Manual Input Submit
+    document.getElementById("manualBtn").addEventListener("click", () => {
+      const val = document.getElementById("manualInput").value.trim();
+      if (!val) return showToast("Enter USN or QR text", false);
+      recordScan(val);
+    });
+
+    startBtn.addEventListener("click", startCamera);
+    stopBtn.addEventListener("click", stopCamera);
+
+    window.addEventListener("beforeunload", stopCamera);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Balances | MMS</title>
+  <link rel="stylesheet" href="/stylesheets/output.css">
+</head>
+
+<body class="bg-gray-100 p-8">
+
+  <h1 class="text-3xl font-bold mb-6 text-gray-800">💰 Student Balances</h1>
+
+  <div class="bg-white shadow-lg rounded-xl border overflow-hidden">
+    <table class="min-w-full table-auto">
+
+      <thead class="bg-green-600 text-white">
+        <tr>
+          <th class="px-6 py-3 text-left">USN</th>
+          <th class="px-6 py-3 text-left">Name</th>
+          <th class="px-6 py-3 text-left">Balance</th>
+          <th class="px-6 py-3 text-left">Action</th>
+        </tr>
+      </thead>
+
+      <tbody class="bg-white">
+
+        <% if (students.length === 0) { %>
+          <tr>
+            <td colspan="4" class="text-center py-6 text-gray-500">
+              No students found.
+            </td>
+          </tr>
+        <% } %>
+
+        <% students.forEach(s => { %>
+          <tr class="border-b hover:bg-gray-50 transition">
+
+            <!-- USN -->
+            <td class="px-6 py-4 font-semibold text-gray-800"><%= s.usn %></td>
+
+            <!-- Name -->
+            <td class="px-6 py-4 text-gray-700"><%= s.name %></td>
+
+            <!-- Balance -->
+            <td class="px-6 py-4 text-green-700 font-bold">
+              ₹<%= s.balance %>
+            </td>
+
+            <!-- Recharge Button -->
+            <td class="px-6 py-4">
+              <a 
+                href="/admin/recharge/<%= s._id %>" 
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition shadow-md"
+              >
+                Recharge
+              </a>
+            </td>
+
+          </tr>
+        <% }) %>
+
+      </tbody>
+
+    </table>
+  </div>
+
+</body>
+</html>

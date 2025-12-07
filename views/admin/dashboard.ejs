@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | MMS</title>
+
+  <link rel="stylesheet" href="/stylesheets/output.css">
+  <link rel="shortcut icon" href="/images/Favicon.png" type="image/x-icon">
+</head>
+
+<body class="bg-gray-50 font-sans flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="h-20 bg-green-700 text-white p-4 flex justify-between items-center shadow-lg">
+    <div class="flex items-center gap-3">
+      <img src="/images/vtu logo.png" class="w-16">
+      <h1 class="text-2xl font-bold tracking-wide">Mess Management System — Admin</h1>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-lg font-semibold">Hello, <%= adminName %></span>
+      <a href="/admin/logout" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition">
+        Logout
+      </a>
+    </div>
+  </nav>
+
+
+
+  <!-- Page Header -->
+  <header class="p-6 mt-6">
+    <h1 class="text-4xl font-bold text-gray-800">Admin Dashboard</h1>
+    <p class="text-gray-600 text-lg mt-2">
+      Overview of today's activity & quick management tools
+    </p>
+  </header>
+
+
+  <!-- --------------------------------------------- -->
+  <!-- TODAY'S MEAL SUMMARY CARDS -->
+  <!-- --------------------------------------------- -->
+  <section class="px-6 grid grid-cols-1 md:grid-cols-5 gap-6 mt-4">
+
+    <!-- Breakfast -->
+    <div class="p-6 rounded-xl bg-white shadow-lg border-2 border-gray-200 hover:border-yellow-400 
+                hover:shadow-xl transform hover:-translate-y-1 transition">
+      <p class="text-sm text-gray-500">Breakfast</p>
+      <h2 class="text-3xl font-bold text-yellow-600 mt-1"><%= count.breakfast %></h2>
+    </div>
+
+    <!-- Lunch -->
+    <div class="p-6 rounded-xl bg-white shadow-lg border-2 border-gray-200 hover:border-green-500 
+                hover:shadow-xl transform hover:-translate-y-1 transition">
+      <p class="text-sm text-gray-500">Lunch</p>
+      <h2 class="text-3xl font-bold text-green-600 mt-1"><%= count.lunch %></h2>
+    </div>
+
+    <!-- Snacks -->
+    <div class="p-6 rounded-xl bg-white shadow-lg border-2 border-gray-200 hover:border-blue-500 
+                hover:shadow-xl transform hover:-translate-y-1 transition">
+      <p class="text-sm text-gray-500">Snacks</p>
+      <h2 class="text-3xl font-bold text-blue-600 mt-1"><%= count.snacks %></h2>
+    </div>
+
+    <!-- Dinner -->
+    <div class="p-6 rounded-xl bg-white shadow-lg border-2 border-gray-200 hover:border-purple-500 
+                hover:shadow-xl transform hover:-translate-y-1 transition">
+      <p class="text-sm text-gray-500">Dinner</p>
+      <h2 class="text-3xl font-bold text-purple-600 mt-1"><%= count.dinner %></h2>
+    </div>
+
+    <!-- Total -->
+    <div class="p-6 rounded-xl bg-white shadow-lg border-2 border-gray-200 hover:border-green-600 
+                hover:shadow-xl transform hover:-translate-y-1 transition">
+      <p class="text-sm text-gray-500">Total Meals Today</p>
+      <h2 class="text-4xl font-bold text-green-700 mt-1"><%= count.total %></h2>
+    </div>
+
+  </section>
+
+
+
+  <!-- --------------------------------------------- -->
+  <!-- MANAGEMENT CARDS (Navigation) -->
+  <!-- --------------------------------------------- -->
+  <main class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+
+    <!-- Add Student -->
+    <a href="/admin/add-student"
+       class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md hover:shadow-xl
+              hover:border-green-500 transform hover:-translate-y-1 transition h-40">
+      <h2 class="text-xl font-semibold">Add Student</h2>
+      <p class="text-gray-600 mt-1">Register a new student to the system.</p>
+    </a>
+
+    <!-- View Students -->
+    <a href="/admin/students"
+       class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md hover:shadow-xl
+              hover:border-green-500 transform hover:-translate-y-1 transition h-40">
+      <h2 class="text-xl font-semibold">View Students</h2>
+      <p class="text-gray-600 mt-1">Manage existing student records.</p>
+    </a>
+
+    <!-- QR Scanner -->
+    <a href="/admin/scan"
+       class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md hover:shadow-xl
+              hover:border-green-500 transform hover:-translate-y-1 transition h-40">
+      <h2 class="text-xl font-semibold">Scan QR (Admin)</h2>
+      <p class="text-gray-600 mt-1">Mark meals using admin scanner.</p>
+    </a>
+
+    <!-- Today's Meals -->
+    <a href="/admin/today-meals"
+       class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md hover:shadow-xl 
+              hover:border-green-500 transform hover:-translate-y-1 transition h-40">
+      <h2 class="text-xl font-semibold">Today's Meal Report</h2>
+      <p class="text-gray-600 mt-1">View all meals served today.</p>
+    </a>
+
+    <!-- All Meal Logs -->
+    <a href="/admin/meal-logs"
+       class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md hover:shadow-xl 
+              hover:border-green-500 transform hover:-translate-y-1 transition h-40">
+      <h2 class="text-xl font-semibold">Meal Logs</h2>
+      <p class="text-gray-600 mt-1">View entire mess usage history.</p>
+    </a>
+
+    <!-- Student Report -->
+    <a href="/admin/student-report"
+       class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md hover:shadow-xl 
+              hover:border-green-500 transform hover:-translate-y-1 transition h-40">
+      <h2 class="text-xl font-semibold">Student-wise Report</h2>
+      <p class="text-gray-600 mt-1">Generate individual meal reports.</p>
+    </a>
+
+    <!-- Menu Management -->
+    <!-- <a href="/admin/menu"
+       class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md hover:shadow-xl 
+              hover:border-green-500 transform hover:-translate-y-1 transition h-40">
+      <h2 class="text-xl font-semibold">Manage Menu</h2>
+      <p class="text-gray-600 mt-1">Upload & update weekly menu.</p>
+    </a> -->
+
+    <!-- Balances -->
+    <a href="/admin/balance"
+       class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md hover:shadow-xl
+              hover:border-green-500 transform hover:-translate-y-1 transition h-40">
+      <h2 class="text-xl font-semibold">Student Balances</h2>
+      <p class="text-gray-600 mt-1">Check all wallet balances.</p>
+    </a>
+
+    <!-- Recharge History -->
+    <a href="/admin/recharge-history"
+       class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md hover:shadow-xl
+              hover:border-green-500 transform hover:-translate-y-1 transition h-40">
+      <h2 class="text-xl font-semibold">Recharge History</h2>
+      <p class="text-gray-600 mt-1">All mess top-ups history.</p>
+    </a>
+
+  </main>
+
+
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 border-t mt-auto text-center p-4 text-gray-600">
+    © 2025 Mess Management System | Built with ❤️ by Spartans
+  </footer>
+
+</body>
+</html>

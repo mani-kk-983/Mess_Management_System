@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meal Logs | MMS</title>
+  <link rel="stylesheet" href="/stylesheets/output.css">
+
+  <style>
+    .badge {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 p-8">
+
+  <h1 class="text-3xl font-bold mb-6 text-gray-800">
+     Meal Consumption Logs
+  </h1>
+
+  <div class="bg-white shadow-lg rounded-xl overflow-hidden border">
+    <table class="min-w-full table-auto">
+      <thead class="bg-green-600 text-white">
+        <tr>
+          <th class="px-6 py-3 text-left">USN</th>
+          <th class="px-6 py-3 text-left">Student Name</th>
+          <th class="px-6 py-3 text-left">Meal Type</th>
+          <th class="px-6 py-3 text-left">Price</th>
+          <th class="px-6 py-3 text-left">Time</th>
+        </tr>
+      </thead>
+
+      <tbody class="bg-white">
+        <% if (logs.length === 0) { %>
+          <tr>
+            <td colspan="5" class="px-6 py-4 text-center text-gray-500">
+              No meal logs available
+            </td>
+          </tr>
+        <% } %>
+
+        <% logs.forEach(log => { %>
+
+          <% let type = (log.mealType || "").toLowerCase(); %>
+
+          <tr class="border-b hover:bg-gray-50 transition">
+
+            <!-- USN -->
+            <td class="px-6 py-4 font-medium">
+              <%= log.usn || "—" %>
+            </td>
+
+            <!-- Student Name -->
+            <td class="px-6 py-4">
+              <%= log.studentId?.name || "Unknown" %>
+            </td>
+
+            <!-- Meal Type Badge -->
+            <td class="px-6 py-4">
+
+              <% if (type === "breakfast") { %>
+                <span class="badge bg-yellow-200 text-yellow-800">Breakfast</span>
+              <% } else if (type === "lunch") { %>
+                <span class="badge bg-green-200 text-green-800">Lunch</span>
+              <% } else if (type === "snacks") { %>
+                <span class="badge bg-blue-200 text-blue-800">Snacks</span>
+              <% } else if (type === "dinner") { %>
+                <span class="badge bg-purple-200 text-purple-800">Dinner</span>
+              <% } else { %>
+                <span class="badge bg-gray-200 text-gray-800">Unknown</span>
+              <% } %>
+
+            </td>
+
+            <!-- Price -->
+            <td class="px-6 py-4 font-semibold text-gray-700">
+              ₹<%= log.priceDeducted || 0 %>
+            </td>
+
+            <!-- Timestamp -->
+            <td class="px-6 py-4 text-gray-600">
+              <%= log.time ? new Date(log.time).toLocaleString("en-IN") : "—" %>
+            </td>
+
+          </tr>
+
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

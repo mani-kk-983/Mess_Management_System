@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Reports - Mess Management</title>
+  <link rel="stylesheet" href="/stylesheets/output.css" />
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="h-20 bg-green-700 text-white p-4 flex justify-between items-center shadow">
+    <div class="flex items-center gap-3">
+      <img src="/images/vtu logo.png" class="w-16">
+      <h1 class="text-2xl font-bold">Mess Management System</h1>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <span class="text-lg font-semibold">Hello, <%= studentName %></span>
+      <a href="/students/logout" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="p-6">
+    <h2 class="text-3xl font-bold">Reports</h2>
+    <p class="text-gray-600">Download your mess usage reports anytime.</p>
+  </header>
+
+  <!-- Reports Section -->
+  <main class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- Attendance Report -->
+    <div class="bg-white p-6 rounded-xl shadow border hover:shadow-lg hover:-translate-y-1 transition">
+      <h3 class="text-xl font-semibold">Monthly Attendance Report</h3>
+      <p class="text-gray-600 mb-4">PDF with meal attendance breakdown.</p>
+      <a href="/students/reports/download/monthly" 
+         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+        Download PDF
+      </a>
+    </div>
+
+    <!-- Full Attendance -->
+    <div class="bg-white p-6 rounded-xl shadow border hover:shadow-lg hover:-translate-y-1 transition">
+      <h3 class="text-xl font-semibold">Full Attendance Report</h3>
+      <p class="text-gray-600 mb-4">Complete history of all meals taken.</p>
+      <a href="/students/reports/download/full" 
+         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+        Download PDF
+      </a>
+    </div>
+
+    <!-- Wallet Report -->
+    <div class="bg-white p-6 rounded-xl shadow border hover:shadow-lg hover:-translate-y-1 transition">
+      <h3 class="text-xl font-semibold">Wallet / Balance Report</h3>
+      <p class="text-gray-600 mb-4">Wallet usage, top-ups, deductions.</p>
+      <a href="/students/reports/download/wallet" 
+         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+        Download PDF
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t p-4 text-center mt-auto">
+    © 2025 Mess Management System • Made by Spartans
+  </footer>
+
+</body>
+</html>

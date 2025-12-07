@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="/stylesheets/output.css">
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="h-20 bg-green-700 text-white p-4 flex justify-between items-center shadow">
+    <div class="flex items-center gap-3">
+      <img src="/images/vtu logo.png" class="w-16">
+      <h1 class="text-2xl font-bold">Mess Management System</h1>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <span class="text-lg font-semibold">Hello, <%= studentName %></span>
+      <a href="/students/logout" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">
+        Logout
+      </a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="p-6">
+    <h2 class="text-3xl font-bold">Student Dashboard</h2>
+    <p class="text-gray-600">Manage your mess account, meals, balance & attendance.</p>
+  </header>
+
+  <!-- Main cards -->
+  <main class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <a href="/students/menu" 
+   class="relative bg-white p-6 rounded-xl shadow-md border border-gray-200 
+          hover:shadow-2xl hover:border-green-600 hover:bg-green-50/50
+          hover:-translate-y-2 transition-all duration-300 ease-out group">
+
+  <!-- Animated top border -->
+  <span class="absolute left-0 top-0 w-0 h-1 bg-green-600 rounded-full 
+               group-hover:w-full transition-all duration-300"></span>
+
+  <h3 class="text-xl font-semibold text-gray-800 group-hover:text-green-700 transition">
+    View Menu
+  </h3>
+  <p class="text-gray-500 group-hover:text-gray-700 transition">
+    Check today’s or weekly mess menu.
+  </p>
+</a>
+
+
+<a href="/students/balance"
+   class="relative bg-white p-6 rounded-xl shadow-md border border-gray-200 
+          hover:shadow-2xl hover:border-green-600 hover:bg-green-50/50
+          hover:-translate-y-2 transition-all duration-300 ease-out group">
+
+  <span class="absolute left-0 top-0 w-0 h-1 bg-green-600 rounded-full 
+               group-hover:w-full transition-all duration-300"></span>
+
+  <h3 class="text-xl font-semibold text-gray-800 group-hover:text-green-700 transition">
+    Balance & Top-up
+  </h3>
+  <p class="text-gray-500 group-hover:text-gray-700 transition">
+    View your wallet and top-up history.
+  </p>
+</a>
+
+
+<a href="/students/attendance"
+   class="relative bg-white p-6 rounded-xl shadow-md border border-gray-200 
+          hover:shadow-2xl hover:border-green-600 hover:bg-green-50/50
+          hover:-translate-y-2 transition-all duration-300 ease-out group">
+
+  <span class="absolute left-0 top-0 w-0 h-1 bg-green-600 rounded-full 
+               group-hover:w-full transition-all duration-300"></span>
+
+  <h3 class="text-xl font-semibold text-gray-800 group-hover:text-green-700 transition">
+    Attendance
+  </h3>
+  <p class="text-gray-500 group-hover:text-gray-700 transition">
+    Track your mess attendance.
+  </p>
+</a>
+
+
+<a href="/students/reports"
+   class="relative bg-white p-6 rounded-xl shadow-md border border-gray-200 
+          hover:shadow-2xl hover:border-green-600 hover:bg-green-50/50
+          hover:-translate-y-2 transition-all duration-300 ease-out group">
+
+  <span class="absolute left-0 top-0 w-0 h-1 bg-green-600 rounded-full 
+               group-hover:w-full transition-all duration-300"></span>
+
+  <h3 class="text-xl font-semibold text-gray-800 group-hover:text-green-700 transition">
+    Reports
+  </h3>
+  <p class="text-gray-500 group-hover:text-gray-700 transition">
+    Download your usage reports.
+  </p>
+</a>
+
+
+<!-- <a href="/students/profile"
+   class="relative bg-white p-6 rounded-xl shadow-md border border-gray-200 
+          hover:shadow-2xl hover:border-green-600 hover:bg-green-50/50
+          hover:-translate-y-2 transition-all duration-300 ease-out group">
+
+  <span class="absolute left-0 top-0 w-0 h-1 bg-green-600 rounded-full 
+               group-hover:w-full transition-all duration-300"></span>
+
+  <h3 class="text-xl font-semibold text-gray-800 group-hover:text-green-700 transition">
+    Profile Settings
+  </h3>
+  <p class="text-gray-500 group-hover:text-gray-700 transition">
+    Update your information.
+  </p>
+</a> -->
+
+  </main>
+
+  <footer class="bg-white border-t p-4 text-center mt-auto">
+    © 2025 Mess Management System | Made by Spartans
+  </footer>
+
+</body>
+</html>
