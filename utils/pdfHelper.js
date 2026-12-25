@@ -1,21 +1,27 @@
 const PDFDocument = require("pdfkit");
 const path = require("path");
+const fs = require("fs");
 
-// 🟢 Create branded PDF base layout
+function sanitizeFilename(name) {
+  return String(name || "report")
+    .replace(/[^a-zA-Z0-9._-]/g, "_")
+    .replace(/_+/g, "_");
+}
+
 function createBrandedPDF(res, title) {
   const doc = new PDFDocument({ margin: 50 });
+  const filename = sanitizeFilename(title) + ".pdf";
 
   res.setHeader("Content-Type", "application/pdf");
-  res.setHeader("Content-Disposition", `attachment; filename=${title}.pdf`);
+  res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
 
   doc.pipe(res);
 
-  // --- LOGO ---
-//   const logoPath = path.join(__dirname, "../public/images/vtu-logo.png");
   const logoPath = path.join(__dirname, "../public/images/vtu logo.png");
-  doc.image(logoPath, 40, 30, { width: 60 });
+  if (fs.existsSync(logoPath)) {
+    doc.image(logoPath, 40, 30, { width: 60 });
+  }
 
-  // --- HEADER TEXT ---
   doc
     .fontSize(20)
     .fillColor("#1e7e34")
@@ -26,8 +32,6 @@ function createBrandedPDF(res, title) {
     .fillColor("black")
     .text("Managed by Spartans", 120, 62);
 
-  // --- TITLE BAR ---
-  doc.moveDown(3);
   doc
     .rect(50, 110, 500, 35)
     .fill("#1e7e34");
@@ -38,11 +42,10 @@ function createBrandedPDF(res, title) {
     .text(title, 60, 118);
 
   doc.fillColor("black");
-
-  doc.moveDown(3);
+  doc.x = 50;
+  doc.y = 165;
 
   return doc;
 }
-
 
 module.exports = { createBrandedPDF };

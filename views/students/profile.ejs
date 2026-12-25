@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile | MMS</title>
+  <link rel="stylesheet" href="/stylesheets/output.css" />
+  <link rel="shortcut icon" href="/images/Favicon.png" type="image/x-icon" />
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <nav class="h-20 bg-green-700 text-white p-4 flex justify-between items-center shadow">
+    <div class="flex items-center gap-3">
+      <img src="/images/vtu logo.png" class="w-16" alt="VTU Logo" />
+      <h1 class="text-2xl font-bold">Mess Management System</h1>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-lg font-semibold">Hello, <%= studentName %></span>
+      <a href="/students/logout" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">Logout</a>
+    </div>
+  </nav>
+
+  <main class="flex-1 p-6 flex items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-lg border p-8 max-w-lg w-full">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">My Profile</h2>
+      <div class="space-y-4 text-gray-700">
+        <p><strong>Name:</strong> <%= student.name %></p>
+        <p><strong>USN:</strong> <%= student.usn %></p>
+        <p><strong>Email:</strong> <%= student.email %></p>
+        <p><strong>Phone:</strong> <%= student.phone || "Not set" %></p>
+        <p><strong>Wallet Balance:</strong> <span class="font-bold text-green-700">₹<%= student.balance %></span></p>
+      </div>
+      <div class="mt-8">
+        <a href="/students/dashboard" class="inline-block bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg font-semibold">
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t p-4 text-center mt-auto">
+    © 2025 Mess Management System | Made by Spartans
+  </footer>
+</body>
+</html>

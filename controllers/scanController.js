@@ -1,17 +1,8 @@
-const mongoose = require('mongoose');
-const Student = require('../models/Student');
-const MealRecord = require('../models/MealRecord');
-const Prebooking = require('../models/Prebooking');
-const config = require('../services/configService');
-const moment = require('moment'); // install if needed: npm i moment
-
-function determineMealType(dateNow) {
-  const timeStr = dateNow.format('HH:mm');
-  for (const [meal, info] of Object.entries(config.mealWindows)) {
-    if (timeStr >= info.start && timeStr <= info.end) return { meal, cost: info.cost };
-  }
-  return null;
-}
+const mongoose = require("mongoose");
+const Student = require("../models/Student");
+const MealRecord = require("../models/MealRecord");
+const Prebooking = require("../models/Prebooking");
+const { getCurrentMealWindow, getStartOfDayInTimezone } = require("../services/configService");
 
 // POST /staff/scan
 exports.scanHandler = async (req, res) => {
@@ -19,75 +10,79 @@ exports.scanHandler = async (req, res) => {
   let usn;
   try {
     const maybe = JSON.parse(scanned);
-    usn = maybe.usn;
+    usn = maybe && maybe.usn ? String(maybe.usn).trim() : null;
   } catch (e) {
-    usn = scanned;
+    usn = scanned ? String(scanned).trim() : null;
   }
-  if (!usn) return res.status(400).json({ error: 'No USN' });
+  if (!usn) return res.status(400).json({ error: "No USN" });
 
-  const now = moment(); // server time
-  const mealInfo = determineMealType(now);
-  if (!mealInfo) return res.status(400).json({ error: 'Not in any meal window' });
+  const mealInfo = getCurrentMealWindow();
+  if (!mealInfo) return res.status(400).json({ error: "Not in any meal window" });
 
   const session = await mongoose.startSession();
-  session.startTransaction();
   try {
+    session.startTransaction();
     const student = await Student.findOne({ usn }).session(session);
     if (!student) {
       await session.abortTransaction();
-      return res.status(404).json({ error: 'Student not found' });
+      return res.status(404).json({ error: "Student not found" });
     }
-    // prevent double-scan: check if meal for today already exists
-    const startOfDay = now.clone().startOf('day').toDate();
-    const endOfDay = now.clone().endOf('day').toDate();
+
+    const startOfDay = getStartOfDayInTimezone();
+    const endOfDay = new Date(startOfDay.getTime() + 24 * 60 * 60 * 1000 - 1);
     const existing = await MealRecord.findOne({
       student: student._id,
-      mealType: mealInfo.meal,
+      mealType: mealInfo.mealType,
       timestamp: { $gte: startOfDay, $lte: endOfDay }
     }).session(session);
 
     if (existing) {
       await session.abortTransaction();
-      return res.status(409).json({ error: 'Already recorded for this meal today' });
+      return res.status(409).json({ error: "Already recorded for this meal today" });
     }
 
-    // check for prebooking skip
     const prebook = await Prebooking.findOne({
       student: student._id,
-      mealType: mealInfo.meal,
+      mealType: mealInfo.mealType,
       date: { $gte: startOfDay, $lte: endOfDay },
-      action: 'skip'
+      action: "skip"
     }).session(session);
 
     if (prebook) {
       await session.abortTransaction();
-      return res.json({ ok: true, message: 'Student has skipped this meal' });
+      return res.json({ ok: true, message: "Student has skipped this meal" });
     }
 
-    // Deduction: ensure balance sufficient
-    if (student.balance < mealInfo.cost) {
+    if (student.balance < mealInfo.price) {
       await session.abortTransaction();
-      return res.status(402).json({ error: 'Insufficient balance' });
+      return res.status(402).json({ error: "Insufficient balance" });
     }
 
-    // Create meal record & deduct
-    const mealRecord = await MealRecord.create([{
-      student: student._id,
-      mealType: mealInfo.meal,
-      cost: mealInfo.cost
-    }], { session });
+    await MealRecord.create(
+      [
+        {
+          student: student._id,
+          mealType: mealInfo.mealType,
+          cost: mealInfo.price
+        }
+      ],
+      { session }
+    );
 
-    // Update student balance
-    await Student.updateOne({ _id: student._id }, { $inc: { balance: -mealInfo.cost } }).session(session);
+    await Student.updateOne(
+      { _id: student._id },
+      { $inc: { balance: -mealInfo.price } }
+    ).session(session);
 
     await session.commitTransaction();
-    session.endSession();
-
-    return res.json({ ok: true, meal: mealInfo.meal, cost: mealInfo.cost });
+    return res.json({ ok: true, meal: mealInfo.mealType, cost: mealInfo.price });
   } catch (err) {
-    await session.abortTransaction();
-    session.endSession();
+    if (session.inTransaction()) {
+      await session.abortTransaction();
+    }
     console.error(err);
-    return res.status(500).json({ error: 'Server error' });
+    return res.status(500).json({ error: "Server error" });
+  } finally {
+    await session.endSession();
   }
 };

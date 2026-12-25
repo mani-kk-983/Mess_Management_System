@@ -27,7 +27,7 @@
   </header>
 
   <!-- Summary Cards -->
-  <section class="grid grid-cols-1 md:grid-cols-4 gap-6 p-6">
+  <section class="grid grid-cols-1 md:grid-cols-5 gap-6 p-6">
 
     <div class="bg-white p-6 rounded-xl shadow border">
       <h3 class="font-semibold text-gray-600 mb-2">Breakfast</h3>
@@ -40,10 +40,10 @@
     </div>
 
     <!-- Snacks Card -->
-<div class="bg-white shadow rounded-xl p-5 border-l-4">
-  <h3 class="text-lg font-semibold text-gray-800">Snacks</h3>
-  <p class="text-2xl font-bold text-green-600"><%= totalSnacks %></p>
-</div>
+    <div class="bg-white p-6 rounded-xl shadow border">
+      <h3 class="font-semibold text-gray-600 mb-2">Snacks</h3>
+      <p class="text-3xl font-bold text-blue-600"><%= totalSnacks %></p>
+    </div>
 
     <div class="bg-white p-6 rounded-xl shadow border">
       <h3 class="font-semibold text-gray-600 mb-2">Dinner</h3>
@@ -58,7 +58,7 @@
   </section>
 
   <!-- Attendance Log -->
-  <main class="p-6 max-w-3xl mx-auto bg-white shadow rounded-2xl border">
+  <main class="p-6 max-w-3xl w-full mx-auto bg-white shadow rounded-2xl border">
 
     <h3 class="text-2xl font-bold mb-4">Attendance Log</h3>
 
@@ -70,8 +70,9 @@
 
         <% attendance.forEach(a => { %>
           <div class="p-4 rounded-xl border flex justify-between items-center
-                      <%= a.mealType === 'breakfast' ? 'bg-blue-50 border-blue-200' 
-                        : a.mealType === 'lunch' ? 'bg-yellow-50 border-yellow-200' 
+                      <%= a.mealType === 'breakfast' ? 'bg-yellow-50 border-yellow-200'
+                        : a.mealType === 'lunch' ? 'bg-green-50 border-green-200'
+                        : a.mealType === 'snacks' ? 'bg-blue-50 border-blue-200'
                         : 'bg-purple-50 border-purple-200' %>">
 
             <div>

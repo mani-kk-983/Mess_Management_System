@@ -8,7 +8,7 @@ const attendanceSchema = new mongoose.Schema({
   },
   mealType: {
     type: String,
-    enum: ["breakfast", "lunch", "dinner"],
+    enum: ["breakfast", "lunch", "snacks", "dinner"],
     required: true
   },
   date: {
