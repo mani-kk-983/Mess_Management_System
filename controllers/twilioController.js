@@ -21,7 +21,7 @@ function parseCommand(text) {
   }
 
   // meal detection
-  const mealMap = { b: 'breakfast', breakfast: 'breakfast', l: 'lunch', lunch: 'lunch', snack: 'snack', evening: 'snack', dinner: 'dinner' };
+  const mealMap = { b: 'breakfast', breakfast: 'breakfast', l: 'lunch', lunch: 'lunch', snacks: 'snacks', snack: 'snacks', evening: 'snacks', dinner: 'dinner' };
   let meal = Object.keys(mealMap).find(k => text.includes(k));
   if (meal) meal = mealMap[meal];
   else meal = 'lunch'; // default guess

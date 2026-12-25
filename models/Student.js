@@ -35,7 +35,7 @@ const studentSchema = new mongoose.Schema({
   // Meal Balance
   balance: { 
     type: Number, 
-    default: 50000  // ₹500 starting balance for demo
+    default: 500  // ₹500 starting balance for demo
   },
 
   // QR code stored as Base64 (image)

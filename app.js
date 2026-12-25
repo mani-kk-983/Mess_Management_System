@@ -1,239 +1,5 @@
-
-// const createError = require('http-errors');
-// const express = require('express');
-// const path = require('path');
-// const cookieParser = require('cookie-parser');
-// const logger = require('morgan');
-// const session = require('express-session');
-// const MongoStore = require('connect-mongo');
-// const mongoose = require('mongoose');
-// const helmet = require('helmet');
-// const rateLimit = require('express-rate-limit');
-// require('dotenv').config();
-
-// const indexRouter = require('./routes/index');
-// const usersRouter = require('./routes/users');
-// const adminRouter = require('./routes/admin');
-// const studentRouter = require('./routes/students');
-// const staffRouter = require('./routes/staff');
-
-
-// const app = express();
-
-// // ------------------------------
-// // MongoDB Connection
-// // ------------------------------
-// mongoose.connect(process.env.MONGO_URI)
-//   .then(() => console.log("✅ MongoDB connected"))
-//   .catch(err => console.error("MongoDB error:", err));
-
-// // Cron jobs
-// require('./jobs/cronJobs');
-
-// // ------------------------------
-// // Sessions (stored in MongoDB)
-// // ------------------------------
-// app.use(session({
-//   secret: process.env.SESSION_SECRET || "fallbacksecret",
-//   resave: false,
-//   saveUninitialized: false,
-//   store: MongoStore.create({ mongoUrl: process.env.MONGO_URI }),
-//   cookie: { 
-//     maxAge: 1000 * 60 * 60 * 24,  // 1 day
-//     httpOnly: true,
-//     sameSite: 'lax'
-//   }
-// }));
-
-// // ------------------------------
-// // View Engine
-// // ------------------------------
-// app.set('views', path.join(__dirname, 'views'));
-// app.set('view engine', 'ejs');
-
-// // ------------------------------
-// // Security Layer (Must come early)
-// // ------------------------------
-// app.use(helmet());
-// app.use(rateLimit({
-//   windowMs: 60 * 1000,
-//   max: 200,
-//   message: "Too many requests. Please slow down."
-// }));
-
-// // ------------------------------
-// // Core Middleware
-// // ------------------------------
-// app.use(logger('dev'));
-// app.use(express.json());
-// app.use(express.urlencoded({ extended: false }));
-// app.use(cookieParser());
-
-// // ------------------------------
-// // Static Files
-// // ------------------------------
-// app.use(express.static(path.join(__dirname, 'public')));
-
-// // ------------------------------
-// // Routes
-// // ------------------------------
-// app.use('/', indexRouter);
-// app.use('/users', usersRouter);
-// app.use('/admin', adminRouter);
-// app.use('/students', studentRouter);
-// app.use('/staff', staffRouter);
-
-// // ------------------------------
-// // 404 - Page Not Found
-// // ------------------------------
-// app.use((req, res, next) => {
-//   next(createError(404));
-// });
-
-// // ------------------------------
-// // Error Handler (Safe Output)
-// // ------------------------------
-// app.use((err, req, res, next) => {
-//   res.locals.message = err.message;
-//   res.locals.error = req.app.get('env') === 'development' ? err : {};
-
-//   res.status(err.status || 500);
-//   res.render('error');   // Ensure error.ejs exists
-// });
-
-// module.exports = app;
-// const createError = require('http-errors');
-// const express = require('express');
-// const path = require('path');
-// const cookieParser = require('cookie-parser');
-// const logger = require('morgan');
-// const session = require('express-session');
-// const MongoStore = require('connect-mongo');
-// const mongoose = require('mongoose');
-// const rateLimit = require('express-rate-limit');
-// require('dotenv').config();
-
-// const indexRouter = require('./routes/index');
-// const usersRouter = require('./routes/users');
-// const adminRouter = require('./routes/admin');
-// const studentRouter = require('./routes/students');
-// const staffRouter = require('./routes/staff');
-
-// const app = express();
-
-// // ------------------------------
-// // MongoDB Connection
-// // ------------------------------
-// mongoose.connect(process.env.MONGO_URI)
-//   .then(() => console.log("✅ MongoDB connected"))
-//   .catch(err => console.error("MongoDB error:", err));
-
-// require('./jobs/cronJobs');
-
-// // ------------------------------
-// // Sessions (Mongo Store)
-// // ------------------------------
-// app.use(
-//   session({
-//     secret: process.env.SESSION_SECRET || "fallbacksecret",
-//     resave: false,
-//     saveUninitialized: false,
-//     store: MongoStore.create({ mongoUrl: process.env.MONGO_URI }),
-//     cookie: {
-//       maxAge: 1000 * 60 * 60 * 24,
-//       httpOnly: true,
-//       sameSite: "lax",
-//     },
-//   })
-// );
-
-// // ------------------------------
-// // View Engine
-// // ------------------------------
-// app.set("views", path.join(__dirname, "views"));
-// app.set("view engine", "ejs");
-
-// // ------------------------------
-// // Security: Helmet (with CSP FIXED for QR scanning)
-// // ------------------------------
-// const helmet = require("helmet");
-
-// app.use(
-//   helmet({
-//     contentSecurityPolicy: {
-//       useDefaults: true,
-//       directives: {
-//         "script-src": [
-//           "'self'",
-//           "https://unpkg.com",
-//           "'unsafe-inline'"   // Required for QR scanner inline scripts
-//         ],
-//         "img-src": ["'self'", "data:", "blob:", "https://unpkg.com"],
-//         "connect-src": ["'self'", "https://unpkg.com"],
-//         "media-src": ["'self'", "blob:"],
-//         "frame-src": ["'self'"],
-//       },
-//     },
-//     crossOriginEmbedderPolicy: false,
-//     crossOriginResourcePolicy: false,
-//   })
-// );
-
-// // ------------------------------
-// // Rate Limiter
-// // ------------------------------
-// app.use(
-//   rateLimit({
-//     windowMs: 60 * 1000,
-//     max: 200,
-//     message: "Too many requests. Try again later.",
-//   })
-// );
-
-// // ------------------------------
-// // Core Middleware
-// // ------------------------------
-// app.use(logger("dev"));
-// app.use(express.json());
-// app.use(express.urlencoded({ extended: false }));
-// app.use(cookieParser());
-
-// // ------------------------------
-// // Static Files
-// // ------------------------------
-// app.use(express.static(path.join(__dirname, "public")));
-
-// // ------------------------------
-// // Routing
-// // ------------------------------
-// app.use("/", indexRouter);
-// app.use("/users", usersRouter);
-// app.use("/admin", adminRouter);
-// app.use("/students", studentRouter);
-// app.use("/staff", staffRouter);
-
-// // ------------------------------
-// // 404 Handler
-// // ------------------------------
-// app.use((req, res, next) => {
-//   next(createError(404));
-// });
-
-// // ------------------------------
-// // Error Handler
-// // ------------------------------
-// app.use((err, req, res, next) => {
-//   res.locals.message = err.message;
-//   res.locals.error = req.app.get("env") === "development" ? err : {};
-
-//   res.status(err.status || 500);
-//   res.render("error");
-// });
-
-// module.exports = app;
-
-//final one
 const createError = require("http-errors");
+const crypto = require("crypto");
 const express = require("express");
 const path = require("path");
 const cookieParser = require("cookie-parser");
@@ -253,31 +19,73 @@ const staffRouter = require("./routes/staff");
 
 const app = express();
 
+// Trust first reverse proxy (Render, Railway, Fly.io, Nginx, etc.)
+app.set("trust proxy", 1);
+
+// ------------------------------
+// Environment Validation
+// ------------------------------
+const mongoUri = process.env.MONGO_URI;
+if (!mongoUri) {
+  throw new Error(
+    "Missing required environment variable: MONGO_URI. Copy .env.example to .env and configure your MongoDB connection string."
+  );
+}
+
+let sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) {
+  console.warn(
+    "⚠️ SESSION_SECRET is not set. Using a temporary random secret; sessions will reset on restart. Set SESSION_SECRET in production."
+  );
+  sessionSecret = crypto.randomBytes(32).toString("hex");
+}
+
 // ------------------------------
 // MongoDB Connection
 // ------------------------------
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(mongoUri)
   .then(() => console.log("✅ MongoDB connected"))
-  .catch((err) => console.error("MongoDB error:", err));
+  .catch((err) => console.error("❌ MongoDB connection error:", err));
 
-// cron jobs
-require("./jobs/cronJobs");
+// Cron jobs
+if (process.env.DISABLE_CRON !== "true") {
+  require("./jobs/cronJobs");
+}
+
+// ------------------------------
+// Health Check (before rate limit & sessions)
+// ------------------------------
+app.get("/health", (req, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
+  res.status(dbReady ? 200 : 503).json({
+    status: dbReady ? "ok" : "degraded",
+    db: dbReady ? "connected" : "disconnected"
+  });
+});
 
 // ------------------------------
 // Sessions (Mongo Store)
 // ------------------------------
+const cookieSecureSetting =
+  process.env.COOKIE_SECURE === "true"
+    ? true
+    : process.env.COOKIE_SECURE === "false"
+      ? false
+      : "auto";
+
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "fallbacksecret",
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
-    store: MongoStore.create({ mongoUrl: process.env.MONGO_URI }),
+    store: MongoStore.create({ mongoUrl: mongoUri }),
     cookie: {
       maxAge: 1000 * 60 * 60 * 24, // 1 day
       httpOnly: true,
       sameSite: "lax",
-    },
+      secure: cookieSecureSetting
+    }
   })
 );
 
@@ -296,41 +104,45 @@ app.use(
       useDefaults: true,
       directives: {
         "default-src": ["'self'"],
-        "script-src": [
-          "'self'",
-          "https://unpkg.com",
-          "'unsafe-inline'"
-        ],
-        "style-src": [
-          "'self'",
-          "'unsafe-inline'"
-        ],
-        "img-src": ["'self'", "data:", "blob:", "https://*"],
+        "script-src": ["'self'", "https://unpkg.com", "'unsafe-inline'"],
+        "style-src": ["'self'", "'unsafe-inline'"],
+        "img-src": ["'self'", "data:", "blob:", "https:"],
         "media-src": ["'self'", "blob:"],
-        "connect-src": ["'self'", "https://unpkg.com"],
-      },
+        "connect-src": ["'self'", "https://unpkg.com"]
+      }
     },
     crossOriginEmbedderPolicy: false,
-    crossOriginResourcePolicy: false,
+    crossOriginResourcePolicy: false
   })
 );
 
-
 // ------------------------------
-// Rate Limiter
+// Rate Limiters
 // ------------------------------
 app.use(
   rateLimit({
     windowMs: 60 * 1000,
     max: 200,
-    message: "Too many requests. Try again later.",
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: "Too many requests. Try again later."
   })
 );
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => req.method !== "POST",
+  message: "Too many login attempts. Please try again in 15 minutes."
+});
+app.use(["/admin/login", "/students/login", "/staff/login"], loginLimiter);
 
 // ------------------------------
 // Core Middleware
 // ------------------------------
-app.use(logger("dev"));
+app.use(logger(process.env.NODE_ENV === "production" ? "combined" : "dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
@@ -360,10 +172,30 @@ app.use((req, res, next) => {
 // Error Handler
 // ------------------------------
 app.use((err, req, res, next) => {
-  res.locals.message = err.message;
-  res.locals.error = req.app.get("env") === "development" ? err : {};
+  const status = err.status || 500;
+  if (status >= 500) {
+    console.error("Unhandled error:", err);
+  }
 
-  res.status(err.status || 500);
+  const wantsJson =
+    req.xhr ||
+    (req.headers.accept && req.headers.accept.includes("application/json"));
+
+  if (wantsJson) {
+    return res.status(status).json({
+      error: status >= 500 && process.env.NODE_ENV === "production"
+        ? "Internal server error"
+        : err.message
+    });
+  }
+
+  res.locals.message =
+    status >= 500 && process.env.NODE_ENV === "production"
+      ? "Something went wrong. Please try again later."
+      : err.message;
+  res.locals.error = req.app.get("env") === "development" ? err : { status };
+
+  res.status(status);
   res.render("error");
 });
 

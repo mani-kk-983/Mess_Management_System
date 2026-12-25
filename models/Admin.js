@@ -1,11 +1,8 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
-const Admin = require('../models/Admin');
-// const bcrypt = require('bcrypt');
-
 const adminSchema = new mongoose.Schema({
-  username: { type: String, unique: true, required: true },
+  username: { type: String, unique: true, required: true, trim: true },
   password: { type: String, required: true }
 });
 
@@ -20,8 +17,5 @@ adminSchema.pre('save', async function(next) {
 adminSchema.methods.comparePassword = function(candidatePassword) {
   return bcrypt.compare(candidatePassword, this.password);
 };
-
-
-
 
 module.exports = mongoose.model('Admin', adminSchema);

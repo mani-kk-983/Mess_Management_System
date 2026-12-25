@@ -2,9 +2,13 @@
   "name": "mms",
   "version": "0.0.0",
   "private": true,
+  "engines": {
+    "node": ">=18.11.0"
+  },
   "scripts": {
     "start": "node ./bin/www",
-    "dev": "concurrently \"nodemon ./bin/www\" \"npx tailwindcss -i ./public/stylesheets/input.css -o ./public/stylesheets/output.css --watch\""
+    "build": "tailwindcss -i ./public/stylesheets/input.css -o ./public/stylesheets/output.css --minify",
+    "dev": "concurrently \"node --watch ./bin/www\" \"tailwindcss -i ./public/stylesheets/input.css -o ./public/stylesheets/output.css --watch\""
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

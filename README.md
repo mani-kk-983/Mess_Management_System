@@ -107,23 +107,54 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the project root and configure the required environment variables according to your application configuration.
+Copy `.env.example` to `.env` and fill in your configuration:
 
-These may include:
-- MongoDB connection string
-- Session secret
-- Email/SMTP configuration
-- Application port
+```bash
+cp .env.example .env
+```
+
+Required variables:
+- `MONGO_URI` — MongoDB connection string (local or MongoDB Atlas)
+- `SESSION_SECRET` — Long random string for session cookies
+
+Optional variables:
+- `PORT` (default `3000`)
+- `TIMEZONE` (default `Asia/Kolkata`, used for meal windows and monthly cron summaries)
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` — Email notifications and OTP reset
+- `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_NUMBER` — WhatsApp integration
 
 **Important:** Never commit your `.env` file or expose credentials in a public repository.
 
-### 5. Run the Application
+### 5. Create Initial Admin and Staff Accounts
+
+```bash
+ADMIN_USERNAME=admin ADMIN_PASSWORD="your-strong-password" node scripts/createAdmin.js
+STAFF_USERNAME=staff1 STAFF_NAME="Scanner Operator" STAFF_PASSWORD="your-strong-password" node scripts/createStaff.js
+```
+
+### 6. Run the Application
+
+For development (auto-restarts server and watches Tailwind CSS):
 
 ```bash
 npm run dev
 ```
 
-Open the application in your browser using the local address configured by the application.
+For production:
+
+```bash
+npm run build
+npm start
+```
+
+Open `http://localhost:3000` in your browser. Health check is available at `/health`.
+
+### 7. Deploying Live
+
+This is a dynamic Node.js + Express + MongoDB application, so it **cannot** be hosted on GitHub Pages (static hosting only). Deploy it to a Node.js host with a MongoDB Atlas database:
+
+- **Render:** Use the included `render.yaml` Blueprint (or create a Web Service with Build Command `npm install && npm run build`, Start Command `npm start`, Health Check Path `/health`), and set `MONGO_URI` and optional `SMTP_*` environment variables.
+- **Docker / Railway / Fly.io:** Deploy using the included `Dockerfile` with `MONGO_URI` and `SESSION_SECRET` set.
 
 > QR-code scanning requires camera permission and a secure context, such as localhost or HTTPS.
 

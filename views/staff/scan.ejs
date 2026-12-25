@@ -108,8 +108,9 @@
   <script src="https://unpkg.com/html5-qrcode"></script>
 
   <script>
-    let scanner;
-    const box = document.getElementById("scanner-box");
+    let scanner = null;
+    let isRunning = false;
+    let resumeTimer = null;
     const startBtn = document.getElementById("startCam");
     const stopBtn = document.getElementById("stopCam");
     const mealSelect = document.getElementById("mealSelect");
@@ -123,8 +124,11 @@
     }
 
     async function startCamera() {
+      if (isRunning) return;
       try {
-        scanner = new Html5Qrcode("scanner-box");
+        if (!scanner) {
+          scanner = new Html5Qrcode("scanner-box");
+        }
 
         const cameras = await Html5Qrcode.getCameras();
         if (!cameras.length) throw new Error("No cameras found");
@@ -135,32 +139,48 @@
           onScanSuccess
         );
 
+        isRunning = true;
         showToast("Camera started", true);
       } catch (err) {
+        isRunning = false;
         showToast("Camera error: " + err.message, false);
       }
     }
 
     async function stopCamera() {
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
+        resumeTimer = null;
+      }
+      if (!scanner || !isRunning) return;
       try {
-        if (scanner) await scanner.stop();
+        await scanner.stop();
+        await scanner.clear();
+        isRunning = false;
         showToast("Camera stopped", true);
-      } catch (e) {}
+      } catch (e) {
+        isRunning = false;
+      }
     }
 
     // When QR is scanned successfully
     function onScanSuccess(decodedText) {
+      if (!scanner || !isRunning) return;
       scanner.pause(); // avoid double-scans
       recordScan(decodedText);
 
-      setTimeout(() => scanner.resume(), 1200);
+      resumeTimer = setTimeout(() => {
+        if (scanner && isRunning) {
+          try { scanner.resume(); } catch (e) {}
+        }
+      }, 1200);
     }
 
     async function recordScan(qrText) {
       try {
         const res = await fetch("/staff/scan/record", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
             qrText,
             mealType: mealSelect.value
@@ -175,7 +195,7 @@
             true
           );
         } else {
-          showToast(j.msg, false);
+          showToast(j.msg || "Scan failed", false);
         }
       } catch (err) {
         showToast("Server error", false);

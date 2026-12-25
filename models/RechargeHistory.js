@@ -5,6 +5,7 @@ const rechargeHistorySchema = new mongoose.Schema({
   usn: { type: String, required: true },
   name: { type: String, required: true },
   amount: { type: Number, required: true },
+  note: { type: String, default: "" },
   time: { type: Date, default: Date.now }
 });
 
